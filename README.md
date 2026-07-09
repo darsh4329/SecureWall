@@ -37,8 +37,8 @@ Here is a visual walk-through of the SECUREWALL application modules.
 
 ### 1. Live Traffic Monitor TUI
 Shows real-time connection flows mapped back to processes, source/destination IPs, ports, protocols, and Country GeoIP location.
+<img width="1920" height="1080" alt="Screenshot (324)" src="https://github.com/user-attachments/assets/60b9bc43-eccd-4775-a8d6-82ff293c5c35" />
 
-![TUI Live Monitor View](<Screenshot (324).png>)
 
 ---
 
