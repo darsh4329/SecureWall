@@ -1,0 +1,39 @@
+[
+  {
+    "id": "RULE-001",
+    "name": "Block inbound SSH from external subnet",
+    "action": "BLOCK",
+    "direction": "inbound",
+    "protocol": "TCP",
+    "src_ip": "192.168.100.0/24",
+    "dst_port": 22,
+    "process_name": null
+  },
+  {
+    "id": "RULE-002",
+    "name": "Allow DNS lookup outbound",
+    "action": "ALLOW",
+    "direction": "outbound",
+    "protocol": "UDP",
+    "dst_ip": "8.8.8.8",
+    "dst_port": 53,
+    "process_name": null
+  },
+  {
+    "id": "RULE-003",
+    "name": "Block Untrusted Process outbound connections",
+    "action": "BLOCK",
+    "direction": "outbound",
+    "protocol": "TCP",
+    "process_name": "untrusted_app.exe"
+  },
+  {
+    "id": "RULE-004",
+    "name": "Log HTTP traffic",
+    "action": "LOG_ONLY",
+    "direction": "outbound",
+    "protocol": "TCP",
+    "dst_port": 80,
+    "process_name": "chrome.exe"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "general": {
+    "log_dir": "logs",
+    "log_filename": "securewall.log",
+    "geoip_db_path": "config/GeoLite2-Country.mmdb",
+    "dns_threat_list": [
+      "malicious-example.com",
+      "phishing-test.org",
+      "badactor.net",
+      "c2server.ru"
+    ]
+  },
+  "dpi": {
+    "enabled": true,
+    "signatures": {
+      "credit_card": "\\b(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\\d{3})\\d{11})\\b",
+      "plaintext_password": "(?i)\\b(password|passwd|pwd|secret|private_key)\\s*[:=]\\s*[a-zA-Z0-9_@$#%^&*]{6,20}\\b",
+      "malware_user_agent": "(?i)(sqlmap|nmap|nikto|hydra|dirbuster|gobuster)"
+    }
+  },
+  "anomaly": {
+    "enabled": true,
+    "learning_mode": true,
+    "learning_period_packets": 1000,
+    "bandwidth_threshold_bytes_per_sec": 5000000,
+    "unique_destinations_threshold": 50
+  },
+  "automated_response": {
+    "quarantine_high_severity": true,
+    "action": "suspend"
+  }
+}
